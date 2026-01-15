@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+          box-sizing: border-box;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+
+        .navbar {
+            font-family: 'Poppins', sans-serif;
+            background-color: white;
+            padding: 7px 60px;
+            display: flex;
+            position: fixed;
+            align-items: center;
+            left: 0px;
+            right: 0px;
+            top: 0px;
+            font-size: 14px;
+            gap: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .navbar a {
+            color: black;
+            text-decoration: none;
+            padding: 10px;
+
+        }
+
+        .navbar a:hover {
+            background-color: white;
+            border-radius: 5px;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 10px;
+            padding: 10px 20px;
+        }
+
+        .dropdown-content a {
+            color: black;
+            display: block;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        #service {
+            list-style: none;
+            padding: 0;
+            background-color: whitesmoke;
+            width: 100px;
+            position: absolute;
+            display: none;
+        }
+
+
+        .container {
+            background-image: url(client_bg.png);
+            width: 100vw;
+            height: 580px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .first { 
+            width: 40%;
+            text-align: center;
+            position: absolute;
+            right: 40px;
+            font-family: sans-serif;
+            margin-top: 20px;
+        }
+
+        .first>h1 {
+            font-size: 40px;
+            line-height: 50px;
+        }
+
+        .first>h1>span {
+            color: #173db9;
+        }
+
+        .first>p {
+            color: rgb(73, 69, 69);
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 30px;
+            text-align: center;
+        }
+
+        .para {
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .para > h1 > span{
+            color: #173DB9;
+        }
+
+        .para > p{
+            color: rgb(44, 41, 41);
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 30px;
+            margin-top: -20px;
+            
+        }
+
+        .cards{
+          display: flex;
+          gap: 30px;
+          padding: 40px 120px;
+        }
+
+        .card{
+            width: 23%;
+            height: 100%;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            font-family: 'Poppins', sans-serif;
+            background-color:rgb(241, 247, 247);  
+        }
+
+        .card > li >a{
+        text-decoration: none;
+        font-size: 15px;
+        color: black;     
+        margin: 20px;
+        }
+
+       .card > li {
+        list-style-type: none;
+        border-bottom: 1px solid rgb(172, 169, 169);
+        padding: 12px;
+       }
+
+       .card >li:hover{
+        background-color:#0229a7;      
+       }
+
+       .card > li:hover >a{
+        color: white;
+        }
+      
+       .card2{
+        width: 100%;      
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        font-family: 'Poppins', sans-serif;
+        font-size: 15px;
+        display: none;      
+      
+       }
+
+       .card2 > h1{
+        font-size: 27px;
+       }
+
+       .content-area {
+          width: calc(100% - 23% - 30px);
+          margin-top: -18px;
+         
+        }
+
+       .card2:target{
+        display: block;
+       }
+
+       .content-area:has(:target) .default-content {
+        display: none;
+       }
+
+       .default-content {
+        display: block;
+       
+       }
+
+       /* .card2{                                         
+            animation-name: slider;
+            animation-duration: 2s;
+            animation-iteration-count: infinite;
+            animation-timing-function:linear;            
+        }
+
+        .slide{                                         
+           animation-name: slider;
+            animation-duration: 20ms;
+            animation-iteration-count:initial;
+            animation-timing-function:linear; 
+        }
+
+        @keyframes slider {
+        50% {
+         animation: ease in out 2s;
+        }
+
+        0% {
+         transform: translateY(-50%);
+        }
+       } */
+
+       /* .content-area{                                         
+            animation-name: down;
+            animation-duration: 2s;
+            animation-iteration-count: infinite;
+            animation-timing-function:linear;            
+        } */
+
+        @keyframes slideDown {
+  from {
+    opacity: 0.7;
+    transform: translateY(-70%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+.card2 {
+  animation: slideDown 0.7s ease-out forwards;
+}
+
+       .cardImg {
+       width: 100%;
+       padding: 1rem;
+       display: flex;
+       flex-wrap: wrap;
+       gap: 1rem;
+       justify-content: center;
+       margin-top: -20px;
+       }
+
+       .cardImg > img {
+       width: 140px;
+       height: 140px;
+       object-fit: contain;
+       transition: transform 0.2s ease-in-out, box-shadow 0.2s;
+       border-radius: 100%;
+       }
+
+       /* First row - Show 5 images */
+       /* .cardImg > img:nth-child(n+6) {
+       grid-column: span 1;
+    
+       } */
+
+       /* If exactly 5 remaining images after first row, show 5 in the next row */
+       /* .cardImg > img:nth-child(n+6):nth-child(-n+10) {
+       grid-template-columns: repeat(5, 1fr);
+    
+       } */
+
+       /* If remaining images are fewer, arrange gracefully */
+       /* .cardImg > img:nth-child(n+11) {
+       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    
+       } */
+
+       /* Hover effect */
+       .cardImg > img:hover {
+        box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.2);
+        transform: scale(1.1);
+        background-image: linear-gradient(to bottom, rgba(153, 132, 132, 0), #f3f6ff);
+        border-radius: 50%;
+       }
+
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="navbar">
+        <a href="webpractice.html"><img
+          style="background: none; height: 21px; width: 220px; margin-left: 60px; margin-right: 25px;"src="algosoftlogo.png" alt=""></a>
+        <a href="algoabout.html">About</a>
+        <div class="dropdown">
+            <a href="#" class="dropbtn">Services</a>
+            <div class="dropdown-content">
+                <a href="#">Web Design</a>
+                <a href="#">Bussiness Intelligence</a>
+                <a href="#">React Development</a>
+                <a href="#">Web Apps Development</a>
+                <a href="#">Mobile Apps Development</a>
+                <a href="#">Product Development</a>
+                <a href="#">E-Commerse Service</a>
+                <a href="#">iOS Development</a>
+            </div>
+        </div>
+        <div class="dropdown">
+            <a href="#" class="dropbtn">Solutions</a>
+            <div class="dropdown-content">
+                <a href="#">Bussiness Intelligence</a>
+                <a href="#">React Development</a>
+                <a href="#">Web Apps Development</a>
+                <a href="#">Mobile Apps Development</a>
+                <a href="#">Product Development</a>
+                <a href="#">E-Commerse Service</a>
+                <a href="#">iOS Development</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <a href="#" class="dropbtn">Hire Developers</a>
+            <div class="dropdown-content">
+                <a href="#">Java Developers</a>
+                <a href="#">Android Developers</a>
+                <a href="#">Node Developers</a>
+                <a href="#">React Developers</a>
+                <a href="#">Web Apps Development</a>
+                <a href="#">Mobile Apps Development</a>
+                <a href="#">iOS Development</a>
+            </div>
+        </div>
+        <a href="#">Clients</a>
+        <a href="Contact.html">Contact Us</a>
+        <a href="algobutton.html"> <button style=" font-family:'Poppins',sans-serif; padding: 0.9rem 1.9rem; background-color:#173DB9; color:white; 
+        font-size: 14px; border-radius: 40px; border:none; ">Ask A Free Quate </button></a>
+    </div>
+
+
+    <div style=" margin-top: 80px;  ">
+        <div class="container">
+            <div class="first">
+                <h1><span>Our Happy Customers</span> We work closely with our clients & we mean it.</h1>
+                <p>Happy Clients speak louder then any thing and we have many such stories to share. We've been there.
+                    We've tackled these challenges and achieved great outcomes for your peers.</p>
+                <div style="display: flex; text-align: center; gap: 30px; margin-left: 100px; margin-top: 15px;">
+                    <h4 style="font-size: 18px; font-weight: 700; font-family: sans-serif; ">Try Our Free Consultation
+                    Now</h4><button style="color: white;  background-color:  #2e4fad ; border-radius: 100%; height: 55px; width: 55px;  border: none;
+                    font-size: 20px; margin-top: 8px; outline: 1px solid rgb(189, 216, 226); outline-offset: 6px;"><i
+                    class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="container2">
+           
+            <div class="para">
+                <h1>Serving Our Clients Across <span>Diverse Industries</span></h1>
+                <p>We presently give a full set-up of administrations for organizations across an assortment of industry verticals across the world. 
+                 We team up with them <br> on everything from their product improvement and stage modernization to their item advancement and examination and plan.
+                 We do this with the <br> goal that they can carry on with work quicker, better, and more straight forward than any time in recent memory. We'd be glad to do likewise for you.</p>
+            </div>
+
+            <div class="cards">
+                <div class="card">                 
+                    <li><a href="#container1">Medical / Healthcare</a></li> 
+                    
+                    <li> <a href="#container2">Automobility</a></li>
+                    
+                    <li><a href="#container3">Education</a></li>
+                    
+                    <li> <a href="#container4">Enterprises</a></li>
+                    
+                    <li> <a href="#container5">E-Commerse</a></li>
+                    
+                    <li> <a href="#container6">Non Profit</a></li>
+                    
+                    <li> <a href="#container7">Finance</a></li>
+                    
+                    <li><a href="#container8">Gorverment</a></li>
+                    
+                    <li><a href="#container9">Services</a></li>
+                    
+                    <li><a href="#container10">Telecome</a></li>                                  
+                </div>
+                    
+                <div class="content-area ">
+                  <div class="card2 default-card " id="container1">
+                    <h1>Medical / Healthcare Industry Clients</h1>
+                      <p>Thank You Clients For Giving Us The Opportunity To Serve You.</p>
+                      <div class="cardImg">
+                        <img src="client Lotus.png" alt="">
+                        <img src="client Stepathlon.png" alt="">
+                        <img src="climet Smilesesame.png" alt="">
+                        <img src="client resmed.png" alt="">
+                        <img src="client Robinson.png" alt="">
+                        <img src="client Noorani.png" alt="">
+                        <img src="client medicine.png" alt="">
+                      </div>
+                    </div>   
+
+                   <div class="card2" id="container2" >
+                      <h1>Education Industry Clients</h1>
+                      <p>Thank You Clients For Giving Us The Opportunity To Serve You.</p>
+                      <div class="cardImg">
+                        <img src="auto maruti-suzuki.png" alt="">
+                        <img src="auto sabha-road-bhavya.png" alt="">
+                      </div>
+                   </div>
+
+                   <div class="card2" id="container3">
+                     <h1>Enterprises Industry Clients</h1>
+                     <p>Thank You Clients For Giving Us The Opportunity To Serve You.</p>
+                     <div class="cardImg">
+                       <img src="edu my-law.png" alt="">
+                       <img src="edu Owl-tv.png" alt="">
+                       <img src="edu Step-to-scholar.png" alt="">
+                       <img src="edu Aaravali.png" alt="">
+                       <img src="edu Manupatra.png" alt="">
+                       <img src="edu Indian-Legal.png" alt="">
+                       <img src="edu peoplez-tree.png" alt="">
+                       <img src="edu kathak-india.png" alt="">
+                     </div>
+                   </div>
+
+                   <div class="card2" id="container4">
+                     <h1>Enterprises Industry Clients</h1>
+                     <p>Thank You Clients For Giving Us The Opportunity To Serve You.</p>
+                     <div class="cardImg">
+                       <img src="ent Shree-cement.png" alt="">
+                       <img src="ent Master-care.png" alt="">
+                       <img src="ent Ship-it.png" alt="">
+                       <img src="ent Verapep.png" alt="">
+                       <img src="ent blue-angel.png" alt="">
+                       <img src="ent Fair-field.png" alt="">
+                       <img src="ent Axiom.png" alt="">
+                       <img src="ent Group-24-7.png" alt="">
+                       <img src="ent IBM.png" alt="">
+                     </div>
+                   </div>
+
+                   <div class="card2" id="container5">
+                     <h1>E-Commerce Industry Clients</h1>
+                     <p>Thank You Clients For Giving Us The Opportunity To Serve You.</p>
+                     <div class="cardImg">
+                       <img src="e-Deals-Arabia.png" alt="">
+                       <img src="e-Kazuki.png" alt="">
+                       <img src="e-Money-saver.png" alt="">
+                       <img src="e-Zipzap-Deals.png" alt="">
+                       <img src="e-Car-tamaam.png" alt="">
+                       <img src="e-pomodaro.png" alt="">
+                       <img src="e-Gaurashtra.png" alt="">
+                       <img src="e-City-Stream.png" alt="">
+                       <img src="e-Chaipani.png" alt="">
+                     </div>
+                  </div>
+
+                  <div class="card2" id="container6">
+                    <h1>Non-Profit Organisation Clients</h1>
+                    <p>Thank You Clients For Giving Us The Opportunity To Serve You.</p>
+                    <div class="cardImg">
+                      <img src="non Donatio.png" alt="">
+                      <img src="non Shardha.png" alt="">
+                      <img src="non Agramme.png" alt="">
+                    </div>
+                  </div>
+
+                  <div class="card2" id="container7">
+                   <h1>Finance Organisation Clients</h1>
+                   <p>Thank You Clients For Giving Us The Opportunity To Serve You.
+                   </p>
+                   <div class="cardImg">
+                     <img src="finance ipass.png" alt="">
+                     <img src="finance Canara-HBCA.png" alt="">
+                   </div>
+                  </div>
+
+                  <div class="card2" id="container8">
+                    <h1>Government Organisation Clients</h1>
+                    <p>Thank You Clients For Giving Us The Opportunity To Serve You.</p>
+                    <div class="cardImg">
+                      <img src="govt SBCAEC.png" alt="">
+                      <img src="govt BBMP.png" alt="">
+                      <img src="govt Indian-railway.png" alt="">
+                      <img src="IRCTC.png" alt="">
+                      <img src="govt Indo-russian.png" alt="">
+                      <img src="govt golf-course.png" alt="">
+                      <img src="govt RBI.png" alt="">
+                    </div>
+                  </div>
+
+                  <div class="card2" id="container9">
+                    <h1>Government Organisation Clients</h1>
+                    <p>Thank You Clients For Giving Us The Opportunity To Serve You.</p>
+                    <div class="cardImg">
+                      <img src="service Picaato.png" alt="">
+                      <img src="service nanney-khan.png" alt="">
+                      <img src="service wems.png" alt="">
+                      <img src="service jugnu-kids.png" alt="">
+                      <img src="service client-logo.png" alt="">
+                      <img src="service coga-work.png" alt="">
+                      <img src="service pepto.png" alt="">
+                      <img src="service handyman-logo.png" alt="">
+                      <img src="service spray-n-steam.png" alt="">
+                      <img src="service radio-mirchi.png" alt="">
+                      <img src="service UFF.png" alt="">
+                      <img src="service doollaly.png" alt="">
+                    </div>
+                  </div>
+
+                  <div class="card2" id="container10" >
+                    <h1>Telecom Clients</h1>
+                    <p>Thank You Clients For Giving Us The Opportunity To Serve You.</p>
+                    <div class="cardImg">
+                      <img src="tele jago-grahak-jago.png" alt="">
+                    </div>
+                 </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div style="margin-left: 120px; margin-top: 30px;">
+        <footer style="display: flex; text-align: center; text-align: justify; gap: 54px;">
+          <div>
+            <h3 style="font-family: sans-serif; font-size: large;">COMPANY</h2>
+              <div
+                style="font-family: 'Poppins',sans-serif; color: #2f3033; font-size: 13.5px; font-weight: 500px; line-height: 30px;">
+                <div>About Us</div>
+                <div>Portfolio</div>
+                <div>Our Client</div>
+                <div>testimonial</div>
+                <div>Case Stduies</div>
+                <div>Certification</div>
+                <div>Blog</div>
+                <div>Contries We Serve</div>
+                <div>Contact Us</div>
+              </div>
+          </div>
+  
+          <div>
+            <h3 style="font-family: sans-serif; font-size: large;">SERVICE</h3>
+            <div
+              style="font-family: 'Poppins',sans-serif; color: #2f3033; font-size: 13.5px; font-weight: 500px; line-height: 30px;">
+              <div>Bussiness Intelligence</div>
+              <div>Web Apps Development</div>
+              <div>Mobile App Development</div>
+              <div>Product Development</div>
+              <div>SAAS Product Development</div>
+              <div>E-Commerce Service</div>
+              <div>Digital Marketing & Ad-Tech</div>
+              <div>IT Consulting</div>
+            </div>
+          </div>
+  
+          <div>
+            <h3 style="font-family: sans-serif; font-size: large;">HIRE DEVELEPERS</h3>
+            <div
+              style="font-family: 'Poppins',sans-serif; color: #2f3033; font-size: 13.5px; font-weight: 500px; line-height: 30px;">
+              <div>Java Developers</div>
+              <div>Node Js Developers</div>
+              <div>Angular Developers</div>
+              <div>React Js Developers</div>
+              <div>Android Developers</div>
+              <div>IOS developers</div>
+              <div>Android App Developers</div>
+              <div>PHP developers</div>
+            </div>
+          </div>
+  
+          <div>
+            <h3 style="font-family: sans-serif; font-size: large;">SOLUTIONS</h3>
+            <div
+              style="font-family: 'Poppins',sans-serif; color: #2f3033; font-size: 13.5px; font-weight: 500px; line-height: 30px;">
+              <div>Xhopfront Solution</div>
+              <div>Taxi Booking System</div>
+              <div>Handyman Solution</div>
+              <div>Learning Management System</div>
+              <div>Food Order Delivery App</div>
+              <div>Dealer distributor App Management</div>
+              <div>E-Commerce Marketplace</div>
+            </div>
+          </div>
+  
+          <div>
+            <h3 style="font-family: sans-serif; font-size: large; ">COMPANY ADDRESS</h3>
+            <div
+              style="font-family: 'Poppins',sans-serif; color: #2f3033; font-size: 13.5px; font-weight: 500px; line-height: 30px;">
+              <div><img src="location (1).png" alt="">C-110 MiQB Building</div>
+              <div>Sector 58, Noida, Utter</div>
+              <div>Pradesh 201301</div>
+              <div><img src="phone.png" alt="">9953974982</div>
+              <div><img src="mail.png" alt="">info@algosoft.co</div>
+            </div>
+          </div>
+        </footer>
+  
+        <div style="display: flex; margin-top: 15px;">
+          <h3 style="font-family: 'Poppins',sans-serif; font-size: large;">HIRE A FULL TEAM EXTENSION</h3>
+          <div style="display: flex;">
+            <h6 style="font-family: 'Poppins',sans-serif; color: #2f3033; margin-left: 40px; letter-spacing: .5;">Build Your Team Now</h6>
+            <button style="color: white;  background-color:  #2e4fad ; border-radius: 100%; height: 55px; width: 55px;  border: none; 
+            font-size: 20px; margin-left: 30px; margin-top: 5px; outline: 1px solid rgb(189, 216, 226); outline-offset: 6px;"><i class="fa-solid fa-arrow-right"></i>
+          </div>
+          <div style="display: flex;">
+            <h3 style="font-family: 'Poppins',sans-serif; margin-left: 165px; font-size: large;">OFFSHORE DEVELOPMENT CENTER</h3>
+            <button style="color: white;  background-color:  #2e4fad ; border-radius: 100%; height: 55px; width: 55px;  border: none;
+              font-size: 20px; margin-left: 30px; margin-top: 5px; outline: 1px solid rgb(189, 216, 226); outline-offset: 6px;"><i class="fa-solid fa-arrow-right"></i>
+          </div>
+        </div>
+      </div>
+              
+      <div class="whatsapp-btn" style="position: fixed; bottom: 75px; right: 30px; z-index: 1000; height:50px; width: 50px; border-radius: 50vw; overflow: hidden;
+         background: #4dc247; color: white; font-size: 2rem; padding: 1px; display: flex; justify-content: center; align-items: center;            
+         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);"><i class="fab fa-whatsapp"></i>
+      </div>
+  
+      <div style="display: flex; text-align: center; text-align: justify; background-color:  #173db9;; margin-top: 15px; ">
+        <img style="padding: 18px; margin-left: 80px;" src="algologo1.png" alt="">
+        <p style="color: white; font-family: 'Poppins',sans-serif; font-size: 13px; font-weight: 600px; margin-left: 20px; margin-top: 24px;">
+          Privacy Policy I Terms & Conditions I Download Our Profile</p>
+        <p style="color: white; font-family: 'Poppins',sans-serif; font-size: 13px; font-weight: 600px; margin-left: 90px; margin-top: 24px;">
+          © Algosoft Apps Technologies (P) Ltd. (CIN) U93030UP2015PTC075117</p>
+      </div>
+    </div>
+</body>
+
+</html>

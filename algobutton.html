@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+.navbar {
+            font-family:'Poppins', sans-serif;
+            background-color: white;
+            padding: 18px 60px;                                
+            display: flex;
+            position: fixed;    
+            align-items: center;  
+            left: 0px;
+            right: 0px;
+            top: 0px;
+            font-size:14px;
+            gap: 20px;
+            box-shadow:0 2px 4px rgba(0, 0, 0, 0.2);   
+            z-index: 1000;     
+        }
+
+        .navbar a {
+            color: black;
+            text-decoration: none;
+            padding: 10px;
+           
+        }
+
+        .navbar a:hover {
+            background-color: white;
+            border-radius: 5px;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;         
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 10px;
+            padding: 10px 20px;
+        }
+
+        .dropdown-content a {
+            color: black;  
+            display: block;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+    #service {
+      list-style: none;
+      padding: 0;
+      background-color: whitesmoke;
+      width: 100px;
+      position: absolute;
+      display: none;
+    }
+
+
+
+    .first {
+       background-image: url(btback.png);
+       text-wrap: wrap;
+       text-align: center;
+       margin-top: 78px;
+       padding: 20px;
+      
+    }
+
+    .first > h1{
+        font-family:serif;
+        font-size: 37px;
+        font-weight:bolder;
+    }
+    .first > p{
+        color:rgb(97, 95, 95);
+        font-family:'Poppins', sans-serif;
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 30px;
+       
+    }
+
+    .card{
+        display: grid;
+        grid-template-columns: auto auto auto auto;
+        grid-gap: 10px;
+        text-align: center;       
+        padding-right: 120px;
+        padding-left: 120px;
+       
+       
+    }
+
+    .card > div{
+        border-right: 1px solid rgb(221, 218, 218);    
+        color: #0e1975;
+        font-family:'Poppins', sans-serif;
+        font-size: 15px;
+        padding-top: 10px;
+        padding-bottom: 20px;
+    }
+
+    .p{
+        color: rgb(75, 73, 73);
+        line-height: 25px;
+        letter-spacing: .4px;
+        
+    }
+
+    .form{
+        display: grid; 
+        grid-gap: 30px;
+        background-color:#f1f1f1;
+        margin-left: 120px;
+        margin-right: 120px;
+        border-radius: 20px;
+        margin-top: 50px;
+      }
+
+      .form-control{
+       margin-top: 32px;
+       font-size: 13.5px;
+       border: none;
+       font-family:'Poppins', sans-serif;
+       padding-left: 20px;
+       padding: 14px;                            
+      }
+
+      .input{
+        display: grid;
+        grid-template-columns: auto auto;        
+        gap: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+
+      }
+
+      .input2{
+        display: grid;
+        grid-template-columns: auto auto auto;
+        gap: 30px;
+        padding: 7px 30px 15px;
+        margin-top: -45px;
+      }
+
+     .msg > div {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      width: 250px;
+      margin-left: 30px;
+      gap: 10px;
+      margin-top: -15px;
+      border: 1px solid rgb(194, 190, 190);  
+      background-color: white;
+      font-size: 14px;
+      font-family:'Poppins', sans-serif;
+     }
+
+    .msg > div >input {
+      width: 25px;
+      height: 25px;
+      margin-left: 10px;
+     
+    }
+
+  
+
+</style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="webpractice.html"><img style=" height: 21px; width: 220px; margin-left: 60px; margin-right: 25px;" src="algosoftlogo.png" alt=""></a>
+        <a href="algoabout.html">About</a>
+        <div class="dropdown">
+            <a href="#" class="dropbtn">Services</a>
+            <div class="dropdown-content">
+                <a href="#">Web Design</a>
+                <a href="#">Bussiness Intelligence</a>
+                <a href="#">React Development</a>
+                <a href="#">Web Apps Development</a>
+                <a href="#">Mobile Apps Development</a>
+                <a href="#">Product Development</a>
+                <a href="#">E-Commerse Service</a>
+                <a href="#">iOS Development</a>
+            </div>
+       </div>
+       <div class="dropdown">
+          <a href="#" class="dropbtn">Solutions</a>
+          <div class="dropdown-content">
+              <a href="#">Bussiness Intelligence</a>
+              <a href="#">React Development</a>
+              <a href="#">Web Apps Development</a>
+              <a href="#">Mobile Apps Development</a>
+              <a href="#">Product Development</a>
+              <a href="#">E-Commerse Service</a>
+              <a href="#">iOS Development</a>
+          </div>
+       </div>
+    
+       <div class="dropdown">
+           <a href="#" class="dropbtn">Hire Developers</a>
+               <div class="dropdown-content">
+               <a href="#">Java Developers</a>
+               <a href="#">Android Developers</a>
+               <a href="#">Node Developers</a>
+               <a href="#">React Developers</a>
+               <a href="#">Web Apps Development</a>
+               <a href="#">Mobile Apps Development</a>
+               <a href="#">iOS Development</a>
+            </div>
+       </div>  
+       <a href="#">Clients</a>
+       <a href="Contact.html">Contact Us</a>
+       <button style=" font-family:'Poppins',sans-serif; padding: 0.9rem 1.9rem; background-color:#173DB9; color:white; 
+       font-size: 14px; border-radius: 40px; border:none; ">Ask A Free Quate </button>
+    </div>
+ 
+
+    <div class="container">
+           <div class="first">
+              <!-- <img src="btback.png" alt=""> -->
+              <h1>Request A Quote</h1>
+              <p>You have a great idea, we have a great team!!! Please fill below form to share your <br>
+               requirements ,We will call or email you as soon as possible.</p>
+           </div>
+
+          <div class="card">
+            <div>
+              <h1>01.</h1>
+              <p class="p"> We develop all kind of mobile apps including native, cross platform and hybrid apps.</p>
+            </div>
+
+            <div>
+              <h1>02.</h1>
+              <p class="p">We do application framework design with Observer, Factory Design & Singleton Pattern.</p>
+            </div>
+
+            <div>
+              <h1>03.</h1>
+              <p class="p">We integrate NFC (Near Field Communication) for high end <br> mobile applications.</p>
+            </div>
+
+            <div>
+               <h1>04.</h1>
+               <p class="p">We use streamlined data analytics to record incoming & outgoing data from mobile apps.</p>
+            </div>
+         </div>
+
+    
+        <div class="form">          
+            <div class="input">              
+              <input placeholder="Name" class="form-control" type="text" required> 
+              <input placeholder="Email" class="form-control" type="email"  required>                      
+            </div>
+
+            <div class="input2 ">          
+              <input placeholder="Mobile No." class="form-control" type="text" required>      
+              <input placeholder="Project Type" class="form-control" type="text" required>
+              <input placeholder="Budget" class="form-control" type="text" required>
+            </div>
+
+            <div style="padding-inline: 1.9rem; margin-top: -20px;">
+              <textarea placeholder="Message" style="font-family:'Poppins', sans-serif; font-size: 14px; width: 100%; border: none; padding: 10px; box-sizing: border-box;" rows="5" type="text" required></textarea>
+            </div>
+
+            <div class="msg">
+              <div class="captcha">
+                 <input type="checkbox" name="recaptcha" value="human">
+                <p>I'm not a robot</p>
+
+              </div>
+            </div> 
+            
+            <div> 
+              <button style=" font-family:'Poppins',sans-serif; padding: 0.8rem 3.5rem; background-color:#2e4fad; color:white; 
+                font-size: 14px; border-radius: 40px; border:none; margin-left: 835px; margin-bottom: 40px;">Ask A Free Quate </button>
+            </div>            
+         </div>  
+    </div>  
+
+      <div style="display: flex; text-align: center; margin-left: 0px; margin-right: 0px; text-align: justify; background-color:  #042c54;; margin-top: 40px; ">
+        <p style="font-size: 23px; font-weight: 600px; letter-spacing: .5px; color: white; margin-left: 110px;">Don’t Miss To Follow Us On Our Social Networks Accounts.</p>
+      </div>
+
+
+       <div style="padding-left: 110px; padding-top: 30px; padding-right: 65px;">
+        <footer style="display: flex; text-align: center; text-align: justify; gap: 54px;">
+          <div>
+            <h3 style="font-family: sans-serif; font-size: large;">COMPANY</h2>
+              <div
+                style="font-family: 'Poppins',sans-serif; color: #2f3033; font-size: 13.5px; font-weight: 500px; line-height: 30px;">
+                <div>About Us</div>
+                <div>Portfolio</div>
+                <div>Our Client</div>
+                <div>testimonial</div>
+                <div>Case Stduies</div>
+                <div>Certification</div>
+                <div>Blog</div>
+                <div>Contries We Serve</div>
+                <div>Contact Us</div>
+              </div>
+          </div>
+  
+          <div>
+            <h3 style="font-family: sans-serif; font-size: large;">SERVICE</h3>
+            <div
+              style="font-family: 'Poppins',sans-serif; color: #2f3033; font-size: 13.5px; font-weight: 500px; line-height: 30px;">
+              <div>Bussiness Intelligence</div>
+              <div>Web Apps Development</div>
+              <div>Mobile App Development</div>
+              <div>Product Development</div>
+              <div>SAAS Product Development</div>
+              <div>E-Commerce Service</div>
+              <div>Digital Marketing & Ad-Tech</div>
+              <div>IT Consulting</div>
+            </div>
+          </div>
+  
+          <div>
+            <h3 style="font-family: sans-serif; font-size: large;">HIRE DEVELEPERS</h3>
+            <div
+              style="font-family: 'Poppins',sans-serif; color: #2f3033; font-size: 13.5px; font-weight: 500px; line-height: 30px;">
+              <div>Java Developers</div>
+              <div>Node Js Developers</div>
+              <div>Angular Developers</div>
+              <div>React Js Developers</div>
+              <div>Android Developers</div>
+              <div>IOS developers</div>
+              <div>Android App Developers</div>
+              <div>PHP developers</div>
+            </div>
+          </div>
+  
+          <div>
+            <h3 style="font-family: sans-serif; font-size: large;">SOLUTIONS</h3>
+            <div
+              style="font-family: 'Poppins',sans-serif; color: #2f3033; font-size: 13.5px; font-weight: 500px; line-height: 30px;">
+              <div>Xhopfront Solution</div>
+              <div>Taxi Booking System</div>
+              <div>Handyman Solution</div>
+              <div>Learning Management System</div>
+              <div>Food Order Delivery App</div>
+              <div>Dealer distributor App Management</div>
+              <div>E-Commerce Marketplace</div>
+            </div>
+          </div>
+  
+          <div>
+            <h3 style="font-family: sans-serif; font-size: large; ">COMPANY ADDRESS</h3>
+            <div
+              style="font-family: 'Poppins',sans-serif; color: #2f3033; font-size: 13.5px; font-weight: 500px; line-height: 30px;">
+              <div>C-110 MiQB Building</div>
+              <div>Sector 58, Noida, Utter</div>
+              <div>Pradesh 201301</div>
+              <div>9953974982</div>
+              <div>info@algosoft.co</div>
+            </div>
+          </div>
+        </footer>
+  
+        <div style="display: flex; margin-top: 15px;">
+          <h3 style="font-family: 'Poppins',sans-serif; font-size: large;">HIRE A FULL TEAM EXTENSION</h3>
+          <div style="display: flex;">
+            <h6 style="font-family: 'Poppins',sans-serif; color: #2f3033; margin-left: 40px; letter-spacing: .5;">Build Your Team Now</h6>
+            <button style="color: white;  background-color:  #2e4fad ; border-radius: 100%; height: 55px; width: 55px;  border: none; 
+            font-size: 20px; margin-left: 30px; margin-top: 5px; outline: 1px solid rgb(189, 216, 226); outline-offset: 6px;"><i class="fa-solid fa-arrow-right"></i>
+          </div>
+          <div style="display: flex;">
+            <h3 style="font-family: 'Poppins',sans-serif; margin-left: 165px; font-size: large;">OFFSHORE DEVELOPMENT CENTER</h3>
+            <button style="color: white;  background-color:  #2e4fad ; border-radius: 100%; height: 55px; width: 55px;  border: none;
+              font-size: 20px; margin-left: 30px; margin-top: 5px; outline: 1px solid rgb(189, 216, 226); outline-offset: 6px;"><i class="fa-solid fa-arrow-right"></i>
+          </div>
+        </div>
+      </div>
+              
+      <div class="whatsapp-btn" style="position: fixed; bottom: 75px; right: 30px; z-index: 1000; height:50px; width: 50px; border-radius: 50vw; overflow: hidden;
+         background: #4dc247; color: white; font-size: 2rem; padding: 1px; display: flex; justify-content: center; align-items: center;            
+         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);"><i class="fab fa-whatsapp"></i>
+      </div>
+  
+      <div style="display: flex; text-align: center; text-align: justify; background-color:  #173db9;; margin-top: 15px; ">
+        <img style="padding: 18px; margin-left: 80px;" src="algologo1.png" alt="">
+        <p style="color: white; font-family: 'Poppins',sans-serif; font-size: 13px; font-weight: 600px; margin-left: 20px; margin-top: 24px;">
+          Privacy Policy I Terms & Conditions I Download Our Profile</p>
+        <p style="color: white; font-family: 'Poppins',sans-serif; font-size: 13px; font-weight: 600px; margin-left: 90px; margin-top: 24px;">
+          © Algosoft Apps Technologies (P) Ltd. (CIN) U93030UP2015PTC075117</p>
+      </div>
+
+  </div>
+
+</body>
+</html>
